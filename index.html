@@ -372,6 +372,68 @@
       </div>
     </section>
 
+    <!-- Sample Problems -->
+    <section id="samples">
+      <h2>Sample Problems</h2>
+      <p style="color: var(--muted); margin-bottom: 1.25rem;">
+        Explore representative problems from each division to gauge the style and difficulty of TOMO:
+      </p>
+      <div class="grid-2">
+        <!-- Secondary Sample -->
+        <div class="card">
+          <span class="badge" style="margin-bottom: 0.75rem;">Secondary Sample</span>
+          <p style="color: var(--text); font-size: 0.98rem;">
+            Find all pairs of positive integers $(a, b)$ such that
+            $$a^2 + 2b = b^2 + 2a + 5.$$
+          </p>
+          <details style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
+            <summary style="font-weight: 600; font-size: 0.9rem; color: var(--accent); cursor: pointer;">View Official Solution</summary>
+            <p style="margin-top: 0.6rem; font-size: 0.9rem;">
+              Rearranging gives $(a - b)(a + b - 2) = 5$. Since $a, b \ge 1$, we have $a + b - 2 \ge 0$, so both factors must be positive divisors of $5$. Testing $(1, 5)$ and $(5, 1)$ yields $a = 4, b = 3$ and $a = 4, b = -1$. Discarding the negative value leaves <strong>$(a, b) = (4, 3)$</strong>.
+            </p>
+          </details>
+        </div>
+
+        <!-- University Sample -->
+        <div class="card">
+          <span class="badge" style="margin-bottom: 0.75rem;">University Sample</span>
+          <p style="color: var(--text); font-size: 0.98rem;">
+            Let $f : [0, 1] \to \mathbb{R}$ be a continuous function such that $\int_0^1 f(x)\,dx = 0$. Prove that there exists $c \in (0, 1)$ such that
+            $$\int_0^c x f(x)\,dx = 0.$$
+          </p>
+          <details style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
+            <summary style="font-weight: 600; font-size: 0.9rem; color: var(--accent); cursor: pointer;">View Official Solution</summary>
+            <p style="margin-top: 0.6rem; font-size: 0.9rem;">
+              Define $F(x) = \int_0^x f(t)\,dt$ and $G(x) = \int_0^x F(t)\,dt$. Integrating by parts gives $\int_0^c x f(x)\,dx = c F(c) - G(c)$. Consider $H(x) = \frac{G(x)}{x}$ on $(0,1]$ with $H(0) = 0$. Since $F(1) = 0$, we have $H'(1) = F(1) - G(1) = -G(1)$. By Rolle's Theorem on $G$ or analyzing extrema of $H(x)$ on $[0,1]$, $H'(c) = 0$ for some $c \in (0,1)$, which yields $c F(c) - G(c) = 0$.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline">
+      <h2>Competition Timeline</h2>
+      <ul class="specs-list">
+        <li>
+          <span class="spec-title">1. Date &amp; Registration Release</span>
+          <span class="spec-detail">Official date announced (2027) &bull; Email alerts sent to subscribers</span>
+        </li>
+        <li>
+          <span class="spec-title">2. Contest Window (3h 30m)</span>
+          <span class="spec-detail">Encrypted problem PDFs unlocked at minute 0 &bull; Strict deadline for PDF uploads</span>
+        </li>
+        <li>
+          <span class="spec-title">3. Official Solutions Release</span>
+          <span class="spec-detail">Full solutions and 7-point marking schemes published right after closing</span>
+        </li>
+        <li>
+          <span class="spec-title">4. Grading &amp; Certificates</span>
+          <span class="spec-detail">Anonymous grading completed &bull; Digital diplomas and archive published</span>
+        </li>
+      </ul>
+    </section>
+    
     <!-- Format -->
     <section id="format">
       <h2>Competition Format</h2>
