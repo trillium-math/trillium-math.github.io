@@ -304,10 +304,6 @@
     <!-- KaTeX para renderizar fórmulas matemáticas en los Sample Problems -->
     <!-- KaTeX para renderizar fórmulas matemáticas -->
     <!-- KaTeX -->
-  <link rel="stylesheet" href="https://jsdelivr.net">
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="https://jsdelivr.net"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 </head>
 <body>
 
@@ -385,13 +381,15 @@
         <div class="card">
           <span class="badge" style="margin-bottom: 0.75rem;">Secondary Sample</span>
           <p style="color: var(--text); font-size: 0.98rem;">
-            Find all pairs of positive integers $(a, b)$ such that
-            $$a^2 + 2b = b^2 + 2a + 5.$$
+            Find all pairs of positive integers <em>(a, b)</em> such that
+          </p>
+          <p style="text-align: center; font-family: Georgia, serif; font-size: 1.08rem; color: var(--text); margin: 0.85rem 0;">
+            <em>a</em><sup>2</sup> + 2<em>b</em> = <em>b</em><sup>2</sup> + 2<em>a</em> + 5.
           </p>
           <details style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
             <summary style="font-weight: 600; font-size: 0.9rem; color: var(--accent); cursor: pointer;">View Official Solution</summary>
             <p style="margin-top: 0.6rem; font-size: 0.9rem;">
-              Rearranging gives $(a - b)(a + b - 2) = 5$. Since $a, b \ge 1$, we have $a + b - 2 \ge 0$, so both factors must be positive divisors of $5$. Testing $(1, 5)$ and $(5, 1)$ yields $a = 4, b = 3$ and $a = 4, b = -1$. Discarding the negative value leaves <strong>$(a, b) = (4, 3)$</strong>.
+              Rearranging gives <em>(a &minus; b)(a + b &minus; 2) = 5</em>. Since <em>a, b &ge; 1</em>, we have <em>a + b &minus; 2 &ge; 0</em>, so both factors must be positive divisors of 5. Testing (1, 5) and (5, 1) yields <em>a = 4, b = 3</em> and <em>a = 4, b = &minus;1</em>. Discarding the negative value leaves <strong><em>(a, b)</em> = (4, 3)</strong>.
             </p>
           </details>
         </div>
@@ -400,18 +398,21 @@
         <div class="card">
           <span class="badge" style="margin-bottom: 0.75rem;">University Sample</span>
           <p style="color: var(--text); font-size: 0.98rem;">
-            Let $f : [0, 1] \to \mathbb{R}$ be a continuous function such that $\int_0^1 f(x)\,dx = 0$. Prove that there exists $c \in (0, 1)$ such that
-            $$\int_0^c x f(x)\,dx = 0.$$
+            Let <em>f</em> : [0, 1] &rarr; &#8477; be a continuous function such that &int;<sub>0</sub><sup>1</sup> <em>f(x) dx</em> = 0. Prove that there exists <em>c</em> &isin; (0, 1) such that
+          </p>
+          <p style="text-align: center; font-family: Georgia, serif; font-size: 1.08rem; color: var(--text); margin: 0.85rem 0;">
+            &int;<sub>0</sub><sup><em>c</em></sup> <em>x f(x) dx</em> = 0.
           </p>
           <details style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
             <summary style="font-weight: 600; font-size: 0.9rem; color: var(--accent); cursor: pointer;">View Official Solution</summary>
             <p style="margin-top: 0.6rem; font-size: 0.9rem;">
-              Define $F(x) = \int_0^x f(t)\,dt$ and $G(x) = \int_0^x F(t)\,dt$. Integrating by parts gives $\int_0^c x f(x)\,dx = c F(c) - G(c)$. Consider $H(x) = \frac{G(x)}{x}$ on $(0,1]$ with $H(0) = 0$. Since $F(1) = 0$, we have $H'(1) = F(1) - G(1) = -G(1)$. By Rolle's Theorem on $G$ or analyzing extrema of $H(x)$ on $[0,1]$, $H'(c) = 0$ for some $c \in (0,1)$, which yields $c F(c) - G(c) = 0$.
+              Define <em>F(x)</em> = &int;<sub>0</sub><sup><em>x</em></sup> <em>f(t) dt</em> and <em>G(x)</em> = &int;<sub>0</sub><sup><em>x</em></sup> <em>F(t) dt</em>. Integrating by parts gives &int;<sub>0</sub><sup><em>c</em></sup> <em>x f(x) dx</em> = <em>c F(c) &minus; G(c)</em>. Consider <em>H(x) = G(x)/x</em> on (0, 1] with <em>H(0) = 0</em>. Since <em>F(1) = 0</em>, we have <em>H'(1) = F(1) &minus; G(1) = &minus;G(1)</em>. Analyzing extrema of <em>H(x)</em> on [0, 1] yields <em>H'(c) = 0</em> for some <em>c</em> &isin; (0, 1), so <em>c F(c) &minus; G(c) = 0</em>.
             </p>
           </details>
         </div>
       </div>
     </section>
+
 
     <!-- Timeline -->
     <section id="timeline">
