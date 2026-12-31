@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOMO — Trillium Open Math Olympiad</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #ccfbf1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .status-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .status-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    p + p {
+      margin-top: 1rem;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Key Specs Table */
+    .specs-list {
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .specs-list li {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .specs-list li:last-child {
+      border-bottom: none;
+    }
+
+    .spec-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .spec-detail {
+      color: var(--muted);
+    }
+
+    /* Rules List */
+    .rules {
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .rules li {
+      margin-bottom: 0.75rem;
+    }
+
+    .rules strong {
+      color: var(--text);
+    }
+
+    /* Contest Portal Buttons */
+    .portal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <!-- Minimalist Trillium Geometric SVG Logo -->
+        <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+          <path d="M50 10 C62 30, 62 45, 50 52 C38 45, 38 30, 50 10 Z" fill="#0f766e"/>
+          <path d="M85 70 C62 72, 49 64, 50 52 C62 45, 75 52, 85 70 Z" fill="#0f766e" opacity="0.82"/>
+          <path d="M15 70 C25 52, 38 45, 50 52 C51 64, 38 72, 15 70 Z" fill="#0f766e" opacity="0.65"/>
+        </svg>
+        <span>TOMO</span>
+      </a>
+      <nav>
+        <a href="#divisions">Divisions</a>
+        <a href="#format">Format</a>
+        <a href="#rules">Rules</a>
+        <a href="#portal">Contest Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">1st Edition &bull; Online Proof-Based Competition</span>
+      <h1>Trillium Open Math Olympiad</h1>
+      <p>
+        An open, single-round mathematical proof competition for high school and undergraduate students worldwide.
+      </p>
+      <div class="status-box">
+        <span class="status-label">Contest Date &amp; Time</span>
+        <span class="status-value">To Be Announced (2027)</span>
+      </div>
+    </div>
+
+    <!-- Divisions -->
+    <section id="divisions">
+      <h2>Divisions</h2>
+      <p style="color: var(--muted);">
+        Participants compete individually in one of two divisions based on their current academic level:
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Secondary Division</h3>
+          <p>
+            Open to all pre-university students (middle school, high school, and secondary education worldwide). Problems focus on classical olympiad algebra, combinatorics, geometry, and number theory.
+          </p>
+        </div>
+        <div class="card">
+          <h3>University Division</h3>
+          <p>
+            Open to undergraduate university students who have not yet completed a bachelor's degree. Problems may involve calculus, linear algebra, abstract algebra, real analysis, and olympiad-style reasoning.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Format -->
+    <section id="format">
+      <h2>Competition Format</h2>
+      <ul class="specs-list">
+        <li>
+          <span class="spec-title">Structure</span>
+          <span class="spec-detail">Single round &bull; 4 proof-based problems</span>
+        </li>
+        <li>
+          <span class="spec-title">Duration</span>
+          <span class="spec-detail">3 hours 30 minutes strict (includes PDF upload time)</span>
+        </li>
+        <li>
+          <span class="spec-title">Scoring</span>
+          <span class="spec-detail">7 points per problem (28 points maximum)</span>
+        </li>
+        <li>
+          <span class="spec-title">Languages</span>
+          <span class="spec-detail">Official statements in English &amp; Spanish; solutions accepted in both</span>
+        </li>
+        <li>
+          <span class="spec-title">Cost</span>
+          <span class="spec-detail">Free and open to all eligible students</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Rules -->
+    <section id="rules">
+      <h2>Rules &amp; Submission Guidelines</h2>
+      <ul class="rules">
+        <li>
+          <strong>Strict 3h 30m Window:</strong> The 3 hours and 30 minutes include scanning and uploading your solutions. Submission forms close automatically when the timer reaches zero; late files will not be accepted.
+        </li>
+        <li>
+          <strong>Single PDF Submission:</strong> All solutions must be compiled into a single legible PDF file (typeset in LaTeX or cleanly scanned in black and white, max 10 MB). Start each problem on a new page.
+        </li>
+        <li>
+          <strong>Anonymous Grading:</strong> Write your chosen participant alias and the problem number on the top-right corner of every page. Do not include your real name inside the PDF.
+        </li>
+        <li>
+          <strong>No External Assistance:</strong> TOMO is an individual exam. Communicating with others, consulting books/internet, or using AI tools or computer algebra systems during the contest is strictly prohibited.
+        </li>
+        <li>
+          <strong>Verification:</strong> Organizers reserve the right to conduct a brief 10-minute video verification interview with top-scoring contestants before finalizing official rankings.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contest Portal -->
+    <section id="portal">
+      <h2>Contest Portal</h2>
+      <p style="color: var(--muted);">
+        Problem statements and submission links will be activated here once the contest date is announced.
+      </p>
+      <div class="portal-actions">
+        <span class="btn">Download Problems (EN / ES) — Coming Soon</span>
+        <span class="btn">Submit PDF: Secondary — Closed</span>
+        <span class="btn">Submit PDF: University — Closed</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Trillium Open Math Olympiad (TOMO)</strong></p>
+    <p style="margin-top: 0.35rem;">Contact information and registration details coming soon.</p>
+  </footer>
+
+</body>
+</html>
